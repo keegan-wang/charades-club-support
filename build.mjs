@@ -7,6 +7,9 @@ for (const file of (await readdir("shared-decks")).filter(f => f.endsWith(".json
   if (!/^[a-z0-9][a-z0-9-]*$/.test(id) || id === "mix") throw Error("Invalid deck filename: " + file);
   if ((deck.version ?? 1) !== 1 || typeof deck.name !== "string" || !deck.name.trim() || !Array.isArray(deck.prompts) || !deck.prompts.length)
     throw Error("Invalid deck: " + file);
+  for (const key of ["description", "category", "color", "symbol", "art"]) {
+    if (deck[key] != null && typeof deck[key] !== "string") throw Error("Invalid " + key + " in " + file);
+  }
   const seen = new Set();
   for (const prompt of deck.prompts) {
     if (typeof prompt !== "string") throw Error("Invalid answer in " + file);
